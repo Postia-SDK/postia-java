@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+## [1.0.0] - 2026-12-03
+
+### Added
+
+- Initial release of the official Postia Java 17+ SDK (`app.postia.sdk.PostiaClient`) built on `java.net.http.HttpClient` with zero external runtime dependencies.
+- Full coverage of all 22 Postia OpenAPI 3.1 endpoints:
+  - **Account**: `getMe`, `listChannels`
+  - **Posts**: `listPosts`, `createPost`, `getPost`, `updatePost`, `deletePost`, `publishPost`, `schedulePost`
+  - **Media**: `startUpload`, `completeUpload`, `addMediaFromUrl`
+  - **Analytics**: `getAnalytics`
+  - **Webhooks**: `listWebhooks`, `createWebhook`, `getWebhook`, `updateWebhook`, `deleteWebhook`, `rotateWebhookSecret`, `testWebhook`, `listWebhookDeliveries`, `redeliverWebhook`
+- Bearer token authentication via `PostiaClient.builder(apiKey)`.
+- `Idempotency-Key` header support on mutating requests.
+- RFC 9457 `application/problem+json` error handling via `PostiaException` (`getStatus`, `getType`, `getTitle`, `getDetail`, `getRequestId`, `getRetryAfter`, `getErrors`).

@@ -1,5 +1,7 @@
 # Postia Java SDK
 
+[![Official Postia SDK](https://img.shields.io/badge/Postia-Official%20SDK-000000?style=flat-square)](https://developers.postia.app/)
+
 Official Java 17+ client for the [Postia API](https://developers.postia.app/api/) built on `java.net.http.HttpClient` with zero external runtime dependencies.
 
 ## Requirements
