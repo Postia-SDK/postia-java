@@ -23,7 +23,7 @@ import java.util.Objects;
  */
 public class PostiaClient {
     public static final String DEFAULT_BASE_URL = "https://pub.postia.app";
-    private static final String USER_AGENT = "postia-java/1.0.0";
+    private static final String USER_AGENT = "postia-java/1.1.0";
 
     private final String apiKey;
     private final String baseUrl;
@@ -263,6 +263,26 @@ public class PostiaClient {
         Map<String, String> query = new LinkedHashMap<>();
         if (days != null) query.put("days", String.valueOf(days));
         if (channelId != null) query.put("channel_id", channelId);
+        return request("GET", "/v1/analytics", query, null, null);
+    }
+
+    /**
+     * GET /v1/analytics, filtered by period, networks and channels.
+     *
+     * @param days       last N days, or null; ignored when {@code from} is set
+     * @param channelIds channel ids from listChannels, or null for all
+     * @param networks   networks such as "telegram", or null for all
+     * @param from       period start (ISO 8601 date or date-time), or null
+     * @param to         period end, inclusive, or null for now
+     */
+    public Map<String, Object> getAnalytics(Integer days, java.util.List<String> channelIds,
+            java.util.List<String> networks, String from, String to) {
+        Map<String, String> query = new LinkedHashMap<>();
+        if (days != null) query.put("days", String.valueOf(days));
+        if (channelIds != null && !channelIds.isEmpty()) query.put("channel_id", String.join(",", channelIds));
+        if (networks != null && !networks.isEmpty()) query.put("network", String.join(",", networks));
+        if (from != null) query.put("from", from);
+        if (to != null) query.put("to", to);
         return request("GET", "/v1/analytics", query, null, null);
     }
 
