@@ -23,7 +23,7 @@ import java.util.Objects;
  */
 public class PostiaClient {
     public static final String DEFAULT_BASE_URL = "https://pub.postia.app";
-    private static final String USER_AGENT = "postia-java/1.1.0";
+    private static final String USER_AGENT = "postia-java/1.2.0";
 
     private final String apiKey;
     private final String baseUrl;
@@ -268,6 +268,9 @@ public class PostiaClient {
 
     /**
      * GET /v1/analytics, filtered by period, networks and channels.
+     *
+     * <p>Returns {@code publishing}, {@code audience} and {@code posts}: views, reach, likes, comments,
+     * shares, saves and clicks, null when the network does not give a number.
      *
      * @param days       last N days, or null; ignored when {@code from} is set
      * @param channelIds channel ids from listChannels, or null for all
